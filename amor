@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Amairany ❤️</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(to bottom,#ffe6e6,#fff);
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.carta{
+    width:100%;
+    max-width:420px;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+    text-align:center;
+    position:relative;
+}
+
+.nombre{
+    font-size:28px;
+    font-weight:bold;
+    color:#e63946;
+    min-height:36px;
+}
+
+.texto{
+    margin-top:15px;
+    text-align:left;
+    font-size:15px;
+    line-height:1.6;
+    color:#333;
+}
+
+.firma{
+    margin-top:20px;
+    text-align:right;
+    font-style:italic;
+}
+
+.fecha{
+    font-size:13px;
+    color:#777;
+}
+
+.san-valentin{
+    margin-top:25px;
+}
+
+.san-valentin p{
+    font-size:18px;
+    font-weight:bold;
+    color:#e63946;
+}
+
+.boton{
+    margin:8px;
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    background:#ff4d6d;
+    color:white;
+}
+
+.explosion{
+    position:fixed;
+    font-size:26px;
+    pointer-events:none;
+    animation:boom 1.4s ease-out forwards;
+}
+
+@keyframes boom{
+    to{
+        transform:translate(var(--x), var(--y)) scale(2);
+        opacity:0;
+    }
+}
+
+.mensaje-final{
+    display:none;
+    margin-top:20px;
+    font-size:17px;
+    color:#e63946;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+
+    <div class="nombre" id="nombre"></div>
+
+    <div class="texto">
+Amairany, Desde que llegaste a mi vida, hay días que se sienten más ligeros y silencios que se sienten en calma. No sé en qué momento empezaste a ser parte de mis pensamientos diarios, pero lo hiciste de una forma bonita y muy real. Perdón por todo, y muchas gracias por comprenderme. A veces hago y pienso muchas cosas, pero cuando te recuerdo, siento calma. Me da miedo perderte. Quiero todo contigo. No algo perfecto, sino algo verdadero. En verdad te amo, Amairany. Te amo como no tienes una idea. Perdóname por estar tan ausente últimamente. Escribo esto con temor, amor y cariño. Te amo…
+
+    </div>
+
+    <div class="firma">
+        — Oved
+        <div class="fecha" id="fecha"></div>
+    </div>
+
+    <div class="san-valentin">
+        <p>¿Quieres ser mi San Valentín? 💘</p>
+        <button class="boton">Sí 💖</button>
+        <button class="boton">Claro que sí 💞</button>
+    </div>
+
+    <div class="mensaje-final" id="mensajeFinal">
+        Gracias por existir, por elegirme y por ser tú ❤️
+    </div>
+
+</div>
+
+<!-- MÚSICA -->
+<audio id="musica" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8c1c9c6b92.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// NOMBRE ANIMADO
+const nombre = "Amairany";
+let i = 0;
+(function escribir(){
+    if(i < nombre.length){
+        document.getElementById("nombre").textContent += nombre[i++];
+        setTimeout(escribir,150);
+    }
+})();
+
+// FECHA
+document.getElementById("fecha").textContent =
+    new Date().toLocaleDateString();
+
+// EXPLOSIÓN
+function explosionAmor(x,y){
+    for(let i=0;i<40;i++){
+        const e = document.createElement("div");
+        e.className = "explosion";
+        e.textContent = Math.random() > 0.5 ? "❤️" : "✨";
+        e.style.left = x + "px";
+        e.style.top = y + "px";
+        e.style.setProperty("--x",(Math.random()*300-150)+"px");
+        e.style.setProperty("--y",(Math.random()*-300)+"px");
+        document.body.appendChild(e);
+        setTimeout(()=>e.remove(),1400);
+    }
+}
+
+// BOTONES
+document.querySelectorAll(".boton").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        const r = btn.getBoundingClientRect();
+        explosionAmor(
+            r.left + r.width/2,
+            r.top + r.height/2
+        );
+
+        document.getElementById("musica").play();
+        document.getElementById("mensajeFinal").style.display = "block";
+    });
+});
+</script>
+
+</body>
+</html>
